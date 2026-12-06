@@ -1,1 +1,0 @@
-insert into private.signup_allowlist (email) values ('balcruzp@gmail.com');
