@@ -1,10 +1,13 @@
 name: CI
+
 on:
   pull_request:
   push:
     branches: [main]
+
 permissions:
   contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -18,3 +21,25 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+
+  db-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Dummy value so config.jsonc loads. The real Google secret never goes to GitHub.
+      SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_SECRET: ci-dummy-not-a-real-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx supabase start
+      - name: Write test env from local Supabase
+        run: |
+          npx supabase status -o env | grep -E '^[A-Z0-9_]+=' > "$RUNNER_TEMP/supabase.env"
+          set -a; . "$RUNNER_TEMP/supabase.env"; set +a
+          printf 'NEXT_PUBLIC_SUPABASE_URL=%s\nNEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=%s\nSUPABASE_TEST_SECRET_KEY=%s\n' \
+            "$API_URL" "$PUBLISHABLE_KEY" "$SECRET_KEY" > .env.test.local
+      - run: npm run test:int
