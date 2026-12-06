@@ -186,11 +186,11 @@
     "enabled": true,
     // The base URL of your website. Used as an allow-list for redirects and for constructing URLs used
     // in emails.
-    "site_url": "http://127.0.0.1:3000",
+    "site_url": "http://localhost:3000",
     // The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
     // "external_url": "",
     // A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
-    "additional_redirect_urls": ["https://127.0.0.1:3000"],
+    "additional_redirect_urls": ["http://localhost:3000/auth/callback"],
     // How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
     "jwt_expiry": 3600,
     // JWT issuer URL. If not set, defaults to auth.external_url.
@@ -379,11 +379,11 @@
     // `discord`, `facebook`, `github`, `gitlab`, `google`, `keycloak`, `linkedin_oidc`, `notion`, `twitch`,
     // `twitter`, `x`, `slack_oidc`, `spotify`, `workos`, `zoom`.
     "external": {
-      "apple": {
-        "enabled": false,
-        "client_id": "",
+      "google": {
+        "enabled": true,
+        "client_id": "705064691259-k8nvo3r803vnk1i9rlrofrqa0c9mf80g.apps.googleusercontent.com",
         // DO NOT commit your OAuth provider secret to git. Use environment variable substitution instead:
-        "secret": "env(SUPABASE_AUTH_EXTERNAL_APPLE_SECRET)",
+        "secret": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_SECRET)",
         // Overrides the default auth callback URL derived from auth.external_url.
         "redirect_uri": "",
         // Overrides the default auth provider URL. Used to support self-hosted gitlab, single-tenant Azure,
