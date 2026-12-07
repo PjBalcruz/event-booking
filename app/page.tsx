@@ -6,6 +6,7 @@ export default function Home() {
       <h1 className="text-3xl font-semibold">Demo Event Styling</h1>
       <p className="mt-2 opacity-70">Birthdays, proposals and weddings, styled for you. Demo site with fake data.</p>
       <Link href="/packages" className="mt-6 inline-block rounded border px-4 py-2">See packages</Link>
+            <Link href="/availability" className="ml-2 mt-6 inline-block rounded border px-4 py-2">Check dates</Link>
     </main>
   )
 }
