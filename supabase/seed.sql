@@ -21,3 +21,9 @@ insert into public.packages (name, slug, event_type, description, inclusions, pr
    'Inactive on purpose. Visitors must not see this.',
    array[]::text[], 100000, false)
 on conflict (slug) do nothing;
+
+-- Demo taken dates, relative to today in Manila.
+insert into public.calendar_days (day, kind, note)
+select (now() at time zone 'Asia/Manila')::date + n, 'block', 'Demo: unavailable'
+from unnest(array[12, 13, 30]) as n
+on conflict (day) do nothing;
