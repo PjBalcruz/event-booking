@@ -24,6 +24,6 @@ on conflict (slug) do nothing;
 
 -- Demo taken dates, relative to today in Manila.
 insert into public.calendar_days (day, kind, note)
-select (now() at time zone 'Asia/Manila')::date + n, 'block', 'Demo: unavailable'
+select (now() at time zone (select timezone from public.business_settings))::date + n, 'block', 'Demo: unavailable'
 from unnest(array[12, 13, 30]) as n
 on conflict (day) do nothing;

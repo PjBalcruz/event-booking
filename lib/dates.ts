@@ -5,9 +5,9 @@ export function addDays(iso: string, n: number): string {
   return d.toISOString().slice(0, 10)
 }
 
-// "Today" always means the date in Asia/Manila.
-export function todayInManila(): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila' }).format(new Date())
+// "Today" is the date in the business timezone (business_settings.timezone).
+export function todayIn(timezone: string): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: timezone }).format(new Date())
 }
 
 export function formatDay(iso: string): string {
